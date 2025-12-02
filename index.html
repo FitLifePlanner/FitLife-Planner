@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FitLife Planner</title>
+  <meta name="description" content="FitLife Planner - app y comunidad de fitness">
+  <!-- Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#000000;
+      --card:#0b0b0b;
+      --text:#e6e6e6;
+      --accent:#ff6a00; /* neon orange */
+      --muted:rgba(230,230,230,0.6);
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background:linear-gradient(180deg,var(--bg) 0%, #070707 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:28px 16px;
+    }
+
+    .site{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding:20px;
+      background:linear-gradient(90deg, rgba(255,106,0,0.06), rgba(255,106,0,0.02));
+      border-radius:12px;
+      border:1px solid rgba(255,106,0,0.08);
+      box-shadow:0 6px 30px rgba(255,106,0,0.03);
+    }
+
+    .brand{
+      display:flex;align-items:center;gap:12px
+    }
+    .logo-text{
+      font-weight:800;font-size:1.4rem;letter-spacing:0.6px;color:var(--text)
+    }
+    .tagline{font-size:0.9rem;color:var(--muted)}
+
+    nav{display:flex;gap:12px;align-items:center}
+    .nav-link{
+      color:var(--text);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;font-size:0.9rem
+    }
+    .nav-link:hover{background:rgba(255,106,0,0.06)}
+
+    main{margin-top:18px;display:grid;gap:18px}
+
+    .grid-2{display:grid;grid-template-columns:1fr 320px;gap:18px}
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow:0 8px 30px rgba(2,6,23,0.6) inset;
+    }
+
+    .section-title{
+      display:flex;align-items:center;justify-content:space-between;margin-bottom:12px
+    }
+    .h{
+      font-size:1.1rem;font-weight:700
+    }
+    .subtitle{font-size:0.85rem;color:var(--muted)}
+
+    /* Sobre nosotros */
+    .about p{color:var(--muted);margin-top:8px}
+
+    /* Planes */
+    .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .plan{
+      padding:16px;border-radius:10px;background:linear-gradient(180deg, rgba(255,106,0,0.03), rgba(255,106,0,0.01));border:1px solid rgba(255,106,0,0.06);
+      display:flex;flex-direction:column;gap:10px;align-items:flex-start
+    }
+    .plan .name{font-weight:800;font-size:1.05rem}
+    .plan .price{font-weight:700;font-size:1.4rem;color:var(--accent)}
+    .plan ul{margin:0;padding-left:18px;color:var(--muted)}
+    .plan button{margin-top:auto;padding:10px 14px;border-radius:8px;border:none;background:var(--accent);color:white;font-weight:700;cursor:pointer}
+
+    /* Servicios */
+    .services{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .service{padding:14px;border-radius:10px;background:linear-gradient(180deg, transparent, rgba(255,106,0,0.01));border:1px solid rgba(255,106,0,0.04)}
+    .service h4{margin:0 0 8px 0}
+    .service p{margin:0;color:var(--muted)}
+
+    /* Blog */
+    .blog-placeholder{min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px dashed rgba(255,255,255,0.04);border-radius:10px}
+
+    /* Contacto */
+    .contact-list{display:flex;flex-direction:column;gap:8px}
+    .contact-item{display:flex;gap:8px;align-items:center;color:var(--muted)}
+    .contact-link{color:var(--accent);text-decoration:none;font-weight:700}
+
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* Responsive */
+    @media(max-width:980px){
+      .grid-2{grid-template-columns:1fr}
+      .plans{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr}
+    }
+
+    /* small helper */
+    .muted{color:var(--muted)}
+
+    /* subtle neon glow on headers */
+    .neon{
+      text-shadow:0 0 10px rgba(255,106,0,0.12),0 0 24px rgba(255,106,0,0.04);
+    }
+  </style>
+</head>
+<body>
+  <div class="site">
+    <header>
+      <div class="brand">
+        <div class="logo-text">FitLife Planner</div>
+        <div class="tagline muted">Tu espacio para entrenar, nutrirte y mejorar</div>
+      </div>
+      <nav>
+        <a class="nav-link" href="#sobre">Sobre Nosotros</a>
+        <a class="nav-link" href="#planes">Planes</a>
+        <a class="nav-link" href="#servicios">Servicios</a>
+        <a class="nav-link" href="#blog">Blog</a>
+        <a class="nav-link" href="#contacto">Contacto</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="sobre" class="card about">
+        <div class="section-title">
+          <div>
+            <div class="h neon">Sobre Nosotros</div>
+            <div class="subtitle">Una app fitness pensada para mejorar tu salud y hábitos</div>
+          </div>
+        </div>
+        <p>
+          FitLife Planner es una aplicación orientada a ofrecer rutinas gratuitas, seguimiento de calorías y
+          contenido guiado por profesionales. Nuestra filosofía combina estructura, evidencia y una experiencia
+          estética y funcional: negro profundo con toques neon para motivar y mantener foco.
+        </p>
+        <p class="muted" style="margin-top:10px">Nota: reemplaza las imágenes y recursos con los enlaces que nos pases.</p>
+      </section>
+
+      <div class="grid-2">
+        <section id="planes" class="card">
+          <div class="section-title">
+            <div>
+              <div class="h neon">Planes</div>
+              <div class="subtitle">Workouts gratuitos + planes con acceso a instructores y nutricionistas</div>
+            </div>
+            <div class="muted">Elige el que mejor se adapte a ti</div>
+          </div>
+
+          <div class="plans">
+            <article class="plan">
+              <div class="name">Free</div>
+              <div class="price">$0 / mes</div>
+              <ul>
+                <li>Rutinas básicas (workouts gratuitos)</li>
+                <li>Seguimiento de calorías limitado</li>
+                <li>Acceso a comunidad</li>
+              </ul>
+              <button>Comenzar</button>
+            </article>
+
+            <article class="plan">
+              <div class="name">Pro</div>
+              <div class="price">$6.99 / mes</div>
+              <ul>
+                <li>Todo lo de Free</li>
+                <li>Acceso a instructores en grupo</li>
+                <li>Planes nutricionales básicos</li>
+              </ul>
+              <button>Suscribirme</button>
+            </article>
+
+            <article class="plan">
+              <div class="name">Elite</div>
+              <div class="price">$14.99 / mes</div>
+              <ul>
+                <li>Sesiones 1:1 con instructores (mensual)</li>
+                <li>Nutricionista guía personalizado</li>
+                <li>Tracking avanzado de calorías y progresos</li>
+              </ul>
+              <button>Suscribirme</button>
+            </article>
+          </div>
+        </section>
+
+        <aside id="servicios" class="card">
+          <div class="section-title">
+            <div>
+              <div class="h neon">Servicios</div>
+              <div class="subtitle">Lo que ofrecemos</div>
+            </div>
+          </div>
+
+          <div class="services">
+            <div class="service">
+              <h4>Entrenamientos</h4>
+              <p>Programas por objetivos: fuerza, resistencia, pérdida de grasa y tonificación.</p>
+            </div>
+            <div class="service">
+              <h4>Nutrición</h4>
+              <p>Guías y planes alimenticios elaborados por nutricionistas.</p>
+            </div>
+            <div class="service">
+              <h4>Yoga</h4>
+              <p>Secuencias de movilidad, respiración y recuperación.</p>
+            </div>
+            <div class="service">
+              <h4>Calorie tracking</h4>
+              <p>Registro y análisis de ingesta para alcanzar tus metas.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="blog" class="card">
+        <div class="section-title">
+          <div>
+            <div class="h neon">Blog</div>
+            <div class="subtitle">Próximamente</div>
+          </div>
+        </div>
+        <div class="blog-placeholder">Aquí podrás agregar entradas de blog: título, fecha y extracto.</div>
+      </section>
+
+      <section id="contacto" class="card">
+        <div class="section-title">
+          <div>
+            <div class="h neon">Contacto</div>
+            <div class="subtitle">Síguenos en redes</div>
+          </div>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">Instagram: <a class="contact-link" href="https://instagram.com/fitlifeplanner" target="_blank">@fitlifeplanner</a></div>
+          <div class="contact-item">Twitter: <a class="contact-link" href="https://twitter.com/FitLifeProPlanner" target="_blank">@FitLifeProPlanner</a></div>
+        </div>
+
+        <p class="muted" style="margin-top:12px">¿Tienes imágenes para la web? Pásame los enlaces de Google Drive o enlaces directos y las incluiré en el código final. Asegúrate de que los enlaces tengan permisos de lectura pública.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> FitLife Planner — Todos los derechos reservados</div>
+    </footer>
+  </div>
+
+  <script>
+    // Rellenar año automáticamente
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Botones simples: acciones de demostración
+    document.querySelectorAll('.plan button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        alert('jaja lol no hay nada es feik esto');
+      })
+    })
+  </script>
+
+  <!--
+    NOTAS:
+    - Si quieres que incluya imágenes, pásame enlaces directos (Google Drive/Share link) con permisos públicos.
+    - Para reemplazar imágenes en el HTML, inserta <img src="TU_ENLACE" alt="Descripción"> dentro de las secciones/card donde quieras que aparezcan.
+    - Este archivo es un HTML estático; si quieres que genere una versión con archivos separados (CSS/JS) o con animaciones, dímelo.
+  -->
+</body>
+</html>
